@@ -53,7 +53,7 @@ def water_fraction(cell, m, timestep, direction, flow_speed_scaling=1.0):
     #      - centre to centre, is probably fine assuming size of adjacent cells
     #      - is the same, but could implement a fix at some point.
 
-    big_pi = -2.53 * 10**-10  # hydraulic permeability (m^2)
+    big_pi = 2.53 * 10**-10  # hydraulic permeability (m^2)
     eta = 1.787 * 10**-3  # viscosity(Pa/s)
     cell["rho"] = cell["Sfrac"] * rho_ice + cell["Lfrac"] * rho_water
 
@@ -68,7 +68,7 @@ def water_fraction(cell, m, timestep, direction, flow_speed_scaling=1.0):
     # is an array
     else:
         cell_density = cell["rho"]
-        u = big_pi / eta * (m / cell_size) * cell_density * -9.8  # flow speed (m/s)
+        u = big_pi / eta * (m / cell_size) * cell_density * 9.8  # flow speed (m/s)
         water_frac = u * timestep / cell_size
         water_frac[np.where(water_frac > 1)] = 1
 
